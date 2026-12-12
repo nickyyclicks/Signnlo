@@ -2,8 +2,17 @@
 
 const env = (name: string) => (process.env[name] ?? "").trim();
 
+// Accepts the site address however it was typed ("site.com", "https://site.com/", with quotes)
+// and keeps only "https://site.com", so links and redirects never break.
+function siteAddress(raw: string) {
+  let v = raw.replace(/^["']+|["']+$/g, "").trim();
+  if (!v) return "";
+  if (!/^https?:\/\//i.test(v)) v = `https://${v}`;
+  try { return new URL(v).origin; } catch { return ""; }
+}
+
 export const config = {
-  appUrl: env("APP_URL") || "http://localhost:3000",
+  appUrl: siteAddress(env("APP_URL")) || "http://localhost:3000",
   userAgent: "SignnloBot/1.0 (+https://signnlo.com/bot; checks one page per site, follows robots.txt)",
 
   supabaseUrl: env("NEXT_PUBLIC_SUPABASE_URL"),
