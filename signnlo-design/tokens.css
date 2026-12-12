@@ -1,0 +1,56 @@
+/* Signnlo — generated from tokens.json */
+/* Light mode only. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ink: #151833;
+  --ink-2: #4A4F6E;
+  --muted: #62678A;
+  --paper: #F5F6FA;
+  --surface: #FFFFFF;
+  --surface-sunk: #EEF0F6;
+  --line: #E3E5EE;
+  --border-strong: #8C91AD;
+  --broadcast: #3D3AE8;
+  --broadcast-ink: #2F2CC4;
+  --broadcast-tint: #E8E8FF;
+  --ember: #FF7A3D;
+  --ember-strong: #E0561A;
+  --ember-ink: #B0440F;
+  --ember-tint: #FFE9DD;
+  --aqua: #8EE3E6;
+  --aqua-ink: #0B6A6F;
+  --aqua-tint: #DDF6F6;
+  --lilac: #CFCBFF;
+  --lilac-ink: #4B44B8;
+  --lilac-tint: #EEECFF;
+  --butter: #FFE48A;
+  --butter-ink: #765400;
+  --butter-tint: #FFF5D1;
+  --sky-1: #CFCBFF;
+  --sky-2: #A9C8FF;
+  --sky-3: #BFF3F1;
+  --success: #1F7A4D;
+  --success-tint: #E1F3E9;
+  --error: #C4302B;
+  --error-tint: #FCE7E6;
+  --shadow-float: 0 12px 32px rgba(21, 24, 51, 0.12), 0 2px 6px rgba(21, 24, 51, 0.06);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-xl: 32px;
+  --radius-arch: 200px;
+  --radius-pill: 999px;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+}

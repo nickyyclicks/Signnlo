@@ -1,0 +1,38 @@
+// Every setting in one place. Keys come from environment variables (Hostinger), never from code.
+
+const env = (name: string) => (process.env[name] ?? "").trim();
+
+export const config = {
+  appUrl: env("APP_URL") || "http://localhost:3000",
+  userAgent: "SignnloBot/1.0 (+https://signnlo.com/bot; checks one page per site, follows robots.txt)",
+
+  supabaseUrl: env("NEXT_PUBLIC_SUPABASE_URL"),
+  supabaseAnonKey: env("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+  supabaseServiceKey: env("SUPABASE_SERVICE_ROLE_KEY"),
+
+  geminiKey: env("GEMINI_API_KEY"),
+  // Gemini models are renamed and retired often: change the name here (or in GEMINI_MODEL), nowhere else.
+  geminiModel: env("GEMINI_MODEL") || "gemini-2.5-flash-lite",
+  geminiRpm: Number(env("GEMINI_RPM") || 15),
+  geminiDailyLimit: Number(env("GEMINI_DAILY_LIMIT") || 500),
+
+  pagespeedKey: env("PAGESPEED_API_KEY"),
+
+  overpassUrls: [
+    env("OVERPASS_URL") || "https://overpass.private.coffee/api/interpreter",
+    env("OVERPASS_BACKUP_URL") || "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  ].filter((u) => u && !u.includes("overpass-api.de")),
+
+  socrataToken: env("SOCRATA_APP_TOKEN"),
+  coloradoDataset: "https://data.colorado.gov/resource/4ykn-tg5h.json",
+
+  mollieKey: env("MOLLIE_API_KEY"),
+
+  // How many businesses one search checks, and how many get a PageSpeed test.
+  searchSize: 20,
+  pagespeedTop: 10,
+  checkLifetimeDays: 30,
+};
+
+export const hasSupabase = () => Boolean(config.supabaseUrl && config.supabaseAnonKey && config.supabaseServiceKey);
+export const isDemo = () => env("DEMO_MODE") === "1" || !hasSupabase();
