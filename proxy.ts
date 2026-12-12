@@ -1,12 +1,14 @@
 // Keeps the Supabase sign-in fresh on every page (Next.js "proxy", formerly middleware).
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { hasSupabase } from "@/lib/config";
 
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });
-  if (!url || !key) return response;
+  // Same rule as the rest of the app: real accounts only once all three Supabase keys are set.
+  if (!hasSupabase() || !url || !key) return response;
   const sb = createServerClient(url, key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
