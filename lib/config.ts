@@ -37,6 +37,10 @@ export const config = {
 
   mollieKey: env("MOLLIE_API_KEY"),
 
+  // Email confirmation at sign-up. Off for now (Supabase's built-in email only sends a few an hour).
+  // Set CONFIRM_EMAILS=1 in Hostinger once account emails go through the Hostinger business email.
+  confirmEmails: env("CONFIRM_EMAILS") === "1",
+
   // How many businesses one search checks, and how many get a PageSpeed test.
   searchSize: 20,
   pagespeedTop: 10,

@@ -115,3 +115,10 @@ $$;
 
 revoke execute on function add_usage(uuid, date, text) from anon, authenticated;
 revoke execute on function record_check_open(text) from anon, authenticated;
+
+-- Newer Supabase projects don't give the server's secret key access to new tables on their own.
+-- Only the server gets access; browsers (anon, authenticated) get none.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on profiles, playbooks, scouts, leads, checks, do_not_contact, usage to service_role;
+grant execute on function add_usage(uuid, date, text) to service_role;
+grant execute on function record_check_open(text) to service_role;
