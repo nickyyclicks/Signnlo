@@ -27,7 +27,10 @@ function load(): Data {
   g.__signnloLocal = data;
   return data;
 }
-function save() { mkdirSync(dir, { recursive: true }); writeFileSync(file, JSON.stringify(load(), null, 1)); }
+// If the server can't write files (some hosts don't allow it), keep the demo data in memory instead of failing.
+function save() {
+  try { mkdirSync(dir, { recursive: true }); writeFileSync(file, JSON.stringify(load(), null, 1)); } catch { /* memory only */ }
+}
 const now = () => new Date().toISOString();
 
 export function localRepo(): Repo {

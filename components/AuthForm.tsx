@@ -46,13 +46,17 @@ export function SignUpForm({ demo }: { demo: boolean }) {
 }
 
 export function SignInForm({ demo }: { demo: boolean }) {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent) {
-    e.preventDefault(); setError("");
-    try { const r = await api<{ next: string }>("/api/auth/signin", { body: { email, password } }); router.push(r.next); router.refresh(); } catch (err) { setError((err as Error).message); }
+    e.preventDefault(); setError(""); setBusy(true);
+    try {
+      const r = await api<{ next: string }>("/api/auth/signin", { body: { email, password } });
+      // A full page load makes sure the new sign-in is used everywhere.
+      window.location.assign(r.next);
+    } catch (err) { setError((err as Error).message); setBusy(false); }
   }
   return (
     <form className="stack-s" onSubmit={submit}>
@@ -61,7 +65,7 @@ export function SignInForm({ demo }: { demo: boolean }) {
         <div className="sg-field"><label className="sg-field__label" htmlFor="p">Password</label><input id="p" className="sg-input" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" /></div>
       </>}
       {error && <p className="notice notice--error" role="alert">{error}</p>}
-      <button className="sg-btn sg-btn--primary sg-btn--block" type="submit">Sign in</button>
+      <button className="sg-btn sg-btn--primary sg-btn--block" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       <p className="sg-body-s sg-soft" style={{ textAlign: "center" }}>New to Signnlo? <Link className="sg-link" href="/signup">Get started</Link></p>
     </form>
   );
