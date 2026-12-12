@@ -21,8 +21,9 @@ export async function GET() {
   if (hasSupabase()) {
     await Promise.all(TABLES.map(async (t) => {
       try {
-        const { error } = await admin().from(t).select("*", { count: "exact", head: true });
-        tables[t] = error ? `problem: ${error.message || error.code || "unknown"}` : "ok";
+        // A normal read (not a "head" one) so Supabase sends back the reason when something is wrong.
+        const { error, status } = await admin().from(t).select("*").limit(1);
+        tables[t] = error ? `problem (${status}): ${[error.code, error.message, error.hint].filter(Boolean).join(" ") || "no details"}` : "ok";
       } catch (e) { tables[t] = `problem: ${(e as Error).message}`; }
     }));
   }
